@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة تركس كمبلكس</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>حاسبة تركس كمبلكس</h1>
+      <p>احسب النقاط واحفظ اللاعبين والنتائج</p>
+    </div>
+    <button id="newGameBtn" class="secondary">لعبة جديدة</button>
+  </header>
+
+  <main class="container">
+    <section id="startScreen" class="card">
+      <h2>إنشاء لعبة</h2>
+      <label>اسم اللعبة</label>
+      <input id="gameTitle" type="text" value="لعبة تركس كمبلكس" />
+
+      <div class="players-grid">
+        <div>
+          <label>اللاعب 1</label>
+          <input class="player-name" type="text" placeholder="مثلاً: عمر" />
+        </div>
+        <div>
+          <label>اللاعب 2</label>
+          <input class="player-name" type="text" placeholder="مثلاً: أحمد" />
+        </div>
+        <div>
+          <label>اللاعب 3</label>
+          <input class="player-name" type="text" placeholder="مثلاً: خالد" />
+        </div>
+        <div>
+          <label>اللاعب 4</label>
+          <input class="player-name" type="text" placeholder="مثلاً: زيد" />
+        </div>
+      </div>
+
+      <button id="createGameBtn">ابدأ اللعبة</button>
+
+      <hr />
+      <h2>ألعاب محفوظة</h2>
+      <div id="gamesList" class="games-list"></div>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="card game-top">
+        <div>
+          <h2 id="gameName">اللعبة</h2>
+          <p id="gameDate"></p>
+        </div>
+        <button id="refreshBtn" class="secondary">تحديث</button>
+      </div>
+
+      <section class="scoreboard" id="scoreboard"></section>
+
+      <section class="card">
+        <h2>إضافة طلب / جولة</h2>
+        <div class="form-row">
+          <div>
+            <label>المملكة</label>
+            <select id="kingdomSelect">
+              <option value="1">المملكة 1</option>
+              <option value="2">المملكة 2</option>
+              <option value="3">المملكة 3</option>
+              <option value="4">المملكة 4</option>
+            </select>
+          </div>
+          <div>
+            <label>نوع الطلب</label>
+            <select id="contractSelect">
+              <option value="trex">Trex</option>
+              <option value="complex">Complex</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="trexForm" class="sub-card"></div>
+        <div id="complexForm" class="sub-card hidden"></div>
+
+        <div id="preview" class="preview hidden"></div>
+        <button id="calculateBtn" class="secondary">احسب معاينة</button>
+        <button id="saveRoundBtn">احفظ الجولة</button>
+      </section>
+
+      <section class="card">
+        <h2>سجل الجولات</h2>
+        <div id="roundsHistory"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
